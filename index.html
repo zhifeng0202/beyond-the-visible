@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050916">
+<meta name="description" content="Beyond the Visible · 一份藏在光谱里的生日礼物">
+<title>所见之外 · Beyond the Visible</title>
+<style>
+:root{--ink:#eaf1ff;--muted:#9eacc9;--gold:#d8c7a0;--panel:rgba(10,18,39,.72)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#040713;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+body{overflow-x:hidden;background:
+ radial-gradient(ellipse at 50% 45%,rgba(33,58,112,.35),transparent 44%),
+ radial-gradient(ellipse at 12% 15%,rgba(44,79,130,.18),transparent 36%),
+ radial-gradient(ellipse at 86% 78%,rgba(87,49,113,.16),transparent 35%),
+ linear-gradient(145deg,#030611,#08132a 52%,#050817)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(65px);opacity:.26;background:conic-gradient(from 20deg at 50% 50%,transparent 0 20%,rgba(68,125,194,.3) 28%,transparent 38%,rgba(133,91,178,.2) 52%,transparent 70%) ;animation:aurora 24s linear infinite}
+@keyframes aurora{to{transform:rotate(360deg)}}
+main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:34px 18px 24px}
+header{text-align:center;max-width:720px}
+.eyebrow{font-size:10px;letter-spacing:.42em;color:#9eafd2;text-transform:uppercase}
+h1{font-weight:400;letter-spacing:.18em;font-size:clamp(24px,4vw,38px);margin:14px 0 7px}
+.subtitle{font-family:Georgia,serif;font-size:12px;letter-spacing:.28em;color:#b9c6df}
+.intro{font-size:13px;color:#9ba9c4;letter-spacing:.08em;margin-top:18px}
+.scene{position:relative;width:min(92vw,650px);height:min(59vh,490px);min-height:350px;display:grid;place-items:center;margin:8px auto 0;perspective:1100px}
+.glow{position:absolute;width:62%;height:55%;border-radius:50%;background:radial-gradient(ellipse,rgba(111,166,232,.23),rgba(117,108,190,.09) 38%,transparent 72%);filter:blur(22px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.prism-wrap{position:relative;width:min(58vw,340px);height:min(54vw,330px);max-height:310px;cursor:pointer;outline:none;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 0 22px rgba(143,190,255,.25))}
+.prism-wrap:hover{filter:drop-shadow(0 0 34px rgba(165,198,255,.42))}
+.prism-wrap.turn{transform:rotateY(180deg) rotateZ(3deg)}
+.prism-wrap svg{width:100%;height:100%;overflow:visible}
+.prism-wrap .facet{transform-origin:center;animation:facet 8s ease-in-out infinite alternate}
+@keyframes facet{to{opacity:.7;filter:hue-rotate(28deg)}}
+.hint{position:absolute;bottom:16px;color:#9baac8;font-size:11px;letter-spacing:.16em;text-align:center}
+.hint span{color:#e2d5b2}
+.message{width:min(92vw,570px);min-height:180px;text-align:center;margin:-2px auto 0;padding:20px 24px 22px;border:1px solid rgba(167,193,232,.16);border-radius:18px;background:linear-gradient(145deg,rgba(17,30,58,.72),rgba(7,13,29,.62));backdrop-filter:blur(14px);box-shadow:0 18px 70px rgba(0,0,0,.22);transition:opacity .35s,transform .35s}
+.message.hidden{opacity:0;transform:translateY(10px);pointer-events:none}
+.kicker{font-size:10px;letter-spacing:.32em;color:#b9c6df}
+.main-line{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(19px,3vw,25px);line-height:1.65;font-weight:400;letter-spacing:.08em;margin:13px 0 16px;color:#f3f1ed}
+.sub-lines{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:470px;margin:0 auto}
+.sub-lines p{font-size:13px;line-height:1.65;color:#bdc9dc;margin:0;letter-spacing:.04em}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0 0}
+button{border:1px solid rgba(190,210,244,.28);background:rgba(14,27,52,.62);color:#e7edfa;border-radius:999px;padding:11px 20px;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:.25s}
+button:hover{background:rgba(55,79,122,.55);border-color:rgba(214,226,250,.6);transform:translateY(-2px)}
+button.primary{background:linear-gradient(110deg,rgba(118,157,205,.35),rgba(165,131,191,.28));border-color:rgba(203,218,247,.5)}
+.progress{font-size:10px;color:#8494b4;letter-spacing:.18em;margin-top:14px}
+footer{margin-top:auto;padding-top:24px;text-align:center;color:#6f7f9e;font-family:Georgia,serif;font-size:11px;letter-spacing:.18em}
+footer small{display:block;font-family:inherit;font-size:9px;letter-spacing:.2em;margin-top:8px;color:#657493}
+.star-button{position:fixed;right:22px;top:20px;z-index:4;border:0;background:transparent;color:#d9d2b6;font-size:22px;padding:8px;opacity:.7}
+.star-button:hover{transform:rotate(25deg) scale(1.15);background:transparent}
+.toast{position:fixed;z-index:5;left:50%;bottom:26px;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid rgba(210,222,247,.24);border-radius:999px;background:rgba(8,15,32,.92);color:#e7eaf4;font-size:12px;transition:.4s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.letter{position:fixed;inset:0;z-index:6;display:none;place-items:center;padding:20px;background:rgba(2,5,14,.82);backdrop-filter:blur(12px)}
+.letter.show{display:grid}
+.letter-card{max-width:510px;width:100%;padding:36px 30px;border:1px solid rgba(194,211,240,.25);border-radius:20px;background:linear-gradient(145deg,#101d39,#080e20);box-shadow:0 20px 90px #0008;text-align:center}
+.letter-card h2{font-weight:400;letter-spacing:.2em;font-size:18px}
+.letter-card p{color:#c5cee0;font-family:"Songti SC","STSong",serif;line-height:2.1;font-size:14px}
+.letter-card button{margin-top:14px}
+@media(max-width:520px){main{padding-top:28px}.scene{height:390px;min-height:340px}.prism-wrap{width:78vw;height:270px}.message{padding:18px 15px;min-height:190px}.sub-lines{gap:9px 10px}.sub-lines p{font-size:12px}.star-button{right:12px;top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="aurora"></div>
+<button class="star-button" id="secret" aria-label="隐藏彩蛋" title="一颗特别的星星">✧</button>
+<main>
+<header>
+ <div class="eyebrow">A SMALL UNIVERSE, MADE FOR YOU</div>
+ <h1>所见之外</h1>
+ <div class="subtitle">BEYOND THE VISIBLE</div>
+ <div class="intro">有些光，不会因为沉默而消失。</div>
+</header>
+<section class="scene" aria-label="发光棱镜互动区">
+ <div class="glow"></div>
+ <div class="prism-wrap" id="prism" role="button" tabindex="0" aria-label="点击探索棱镜">
+ <svg viewBox="0 0 360 320" role="img" aria-label="一枚透明的发光水晶棱镜">
+  <defs>
+   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f5ff" stop-opacity=".58"/><stop offset=".45" stop-color="#9fc9f4" stop-opacity=".12"/><stop offset="1" stop-color="#e5b8ff" stop-opacity=".38"/></linearGradient>
+   <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a9d6ff"/><stop offset="1" stop-color="#d9b5f4"/></linearGradient>
+   <filter id="shine"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <ellipse cx="180" cy="276" rx="105" ry="15" fill="#79a9e8" opacity=".16" filter="url(#shine)"/>
+  <g class="facet">
+   <path d="M180 20 L304 104 L266 250 L180 294 L94 250 L56 104 Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+   <path d="M180 20 L180 294 M56 104 L266 250 M304 104 L94 250 M56 104 L304 104 M94 250 L266 250" fill="none" stroke="#d9eaff" stroke-opacity=".48" stroke-width="1"/>
+   <path d="M180 20 L56 104 L180 157 Z" fill="#c7e5ff" fill-opacity=".24"/>
+   <path d="M180 20 L304 104 L180 157 Z" fill="#e4d3ff" fill-opacity=".18"/>
+   <path d="M56 104 L94 250 L180 157 Z" fill="#8cc7ef" fill-opacity=".16"/>
+   <path d="M304 104 L266 250 L180 157 Z" fill="#d7a8ed" fill-opacity=".18"/>
+   <path d="M94 250 L180 294 L180 157 Z" fill="#b6d5fb" fill-opacity=".15"/>
+   <path d="M266 250 L180 294 L180 157 Z" fill="#f1d6ee" fill-opacity=".14"/>
+   <path d="M180 20 L180 157 L304 104" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none"/>
+  </g>
+  <path d="M180 3 L180 20" stroke="#dcecff" stroke-width="2" opacity=".8"/>
+  <circle cx="180" cy="20" r="3" fill="#fff"/>
+  <path d="M180 157 L180 294" stroke="#fff" stroke-opacity=".2"/>
+ </svg>
+ </div>
+ <div class="hint">点击棱镜，让光谱慢慢展开　<span>✦</span></div>
+</section>
+<section class="message hidden" id="message" aria-live="polite">
+ <div class="kicker" id="number">SPECTRUM 01 / 08</div>
+ <div class="main-line" id="mainLine"></div>
+ <div class="sub-lines" id="subLines"></div>
+</section>
+<div class="controls">
+ <button id="reveal" class="primary">折射这束光　✦</button>
+ <button id="next">下一束光　→</button>
+</div>
+<div class="progress" id="progress">等待光线经过棱镜 · 0 / 8</div>
+<footer>NOT EVERYTHING BEAUTIFUL NEEDS TO BE LOUD.<small>愿你自在地表达，也自在地沉默。</small></footer>
+</main>
+<div class="toast" id="toast"></div>
+<div class="letter" id="letter">
+ <div class="letter-card">
+  <div class="eyebrow">A LITTLE NOTE FOR YOU</div>
+  <h2>写给独一无二的你</h2>
+  <p>人们有时只看见一句话，<br>却忘了每个人都有自己的光谱。<br><br>你不必时时解释自己，<br>也不必为了被理解而变成另一个人。<br><br>愿你遇见愿意耐心靠近你的人，<br>也永远保有自己的宇宙。<br><br>生日快乐。愿你的光，始终自由。</p>
+  <button id="closeLetter">把这封信收好</button>
+ </div>
+</div>
+<script>
+const spectra=[
+ {line:"有时候，你只是没有回复。",items:["沉默不等于冷漠。","没有及时出现，不代表不在乎。","每个人都有自己的节奏。","你不必时刻保持在线。"]},
+ {line:"有时候，你只说了一句“嗯”。",items:["简短不代表敷衍。","不是每种感受都容易说出口。","语言从来不是理解一个人的全部。","愿意倾听，比急着判断更重要。"]},
+ {line:"你有自己的小小宇宙。",items:["那里装着喜欢的故事和角色。","装着认真投入的游戏与热爱。","也装着只有你才懂的快乐。","愿你一直有地方安放这些闪光。"]},
+ {line:"你是一个很好的人。",items:["善意不一定需要被大声说出来。","细节里也藏着温柔。","你带给别人的好，未必都被你发现。","希望你也能看见自己的好。"]},
+ {line:"独处，也是一种很好的能力。",items:["安静的时候，也可以很丰盛。","不需要用热闹证明自己的存在。","慢慢来，不必和谁比较。","愿你拥有舒服自在的边界。"]},
+ {line:"愿你一直保有好奇心。",items:["去读喜欢的书，探索新的想法。","去写代码，也去看更大的世界。","允许自己改变，也允许自己暂时停下。","每一次探索，都在拓宽你的光谱。"]},
+ {line:"愿你被温柔而准确地理解。",items:["不是被猜测，而是被认真倾听。","不是被催促，而是被留出空间。","不是被要求改变，而是被真诚接纳。","你值得这样的友谊。"]},
+ {line:"今天，所有的光都为你停留。",items:["愿新的一岁有很多值得期待的事。","愿喜欢的事情一直有回响。","愿生活偶尔闪闪发光，常常自在安稳。","生日快乐，愿你成为自己喜欢的模样。"]}
+];
+let index=0,opened=false,seen=new Set();
+const prism=document.getElementById('prism'),message=document.getElementById('message');
+const mainLine=document.getElementById('mainLine'),subLines=document.getElementById('subLines');
+const number=document.getElementById('number'),progress=document.getElementById('progress');
+const toastEl=document.getElementById('toast');
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastEl.classList.remove('show'),2400)}
+function render(){
+ const s=spectra[index];number.textContent=`SPECTRUM ${String(index+1).padStart(2,'0')} / ${String(spectra.length).padStart(2,'0')}`;
+ mainLine.textContent=s.line;subLines.innerHTML='';
+ s.items.forEach((t,i)=>{const p=document.createElement('p');p.textContent='✧ '+t;subLines.appendChild(p)});
+ progress.textContent=`已遇见 ${seen.size} / ${spectra.length} 束光`;
+}
+function reveal(){
+ if(!opened){opened=true;render();message.classList.remove('hidden');prism.classList.add('turn');seen.add(index);progress.textContent=`已遇见 ${seen.size} / ${spectra.length} 束光`;toast('一束光，展开成了四句话。')}
+ else{next()}
+}
+function next(){
+ index=(index+1)%spectra.length;opened=false;message.classList.add('hidden');prism.classList.remove('turn');
+ setTimeout(()=>{render();},260);
+}
+document.getElementById('reveal').addEventListener('click',reveal);
+document.getElementById('next').addEventListener('click',next);
+prism.addEventListener('click',reveal);
+prism.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+document.getElementById('secret').addEventListener('click',()=>{toast('你发现了一颗偷偷为你闪烁的星星 ✧');});
+document.getElementById('closeLetter').addEventListener('click',()=>document.getElementById('letter').classList.remove('show'));
+function maybeLetter(){if(seen.size===spectra.length)document.getElementById('letter').classList.add('show')}
+const oldReveal=reveal;
+// add hidden letter unlock after exploring all eight; wrap button/keyboard interactions
+document.getElementById('reveal').addEventListener('click',()=>setTimeout(maybeLetter,100));
+prism.addEventListener('click',()=>setTimeout(maybeLetter,100));
+document.getElementById('next').addEventListener('click',()=>{});
+render();
+// Ambient starfield and occasional shooting stars
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(190,Math.floor(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.35+.25,a:Math.random()*.65+.15,p:Math.random()*6.28,s:Math.random()*.012+.003}))}
+addEventListener('resize',resize);resize();let shooting=null,lastShot=0;
+function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){s.p+=s.s;ctx.globalAlpha=s.a*(.72+.28*Math.sin(s.p));ctx.fillStyle='#dce9ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}
+ if(t-lastShot>8500&&Math.random()>.985){shooting={x:Math.random()*w*.8,y:Math.random()*h*.45,v:8+Math.random()*7,life:0};lastShot=t}
+ if(shooting){shooting.x+=shooting.v*devicePixelRatio;shooting.y+=shooting.v*.34*devicePixelRatio;shooting.life++;ctx.globalAlpha=Math.max(0,1-shooting.life/38);ctx.strokeStyle='#d7e8ff';ctx.lineWidth=1.4*devicePixelRatio;ctx.beginPath();ctx.moveTo(shooting.x,shooting.y);ctx.lineTo(shooting.x-75*devicePixelRatio,shooting.y-25*devicePixelRatio);ctx.stroke();if(shooting.life>38)shooting=null}
+ ctx.globalAlpha=1;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+// Basic gamepad support: A / south button reveals, B / east button advances
+let lastA=false,lastB=false;
+function pollGamepad(){const pads=navigator.getGamepads?navigator.getGamepads():[];for(const p of pads){if(!p)continue;const a=!!p.buttons[0]?.pressed,b=!!p.buttons[1]?.pressed;if(a&&!lastA){reveal();setTimeout(maybeLetter,100)}if(b&&!lastB)next();lastA=a;lastB=b;break}requestAnimationFrame(pollGamepad)}
+requestAnimationFrame(pollGamepad);
+</script>
+</body></html>
